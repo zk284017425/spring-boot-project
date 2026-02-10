@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: demo-service
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+    config:
+      enabled: true
+      uri: http://localhost:8888
+      fail-fast: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
